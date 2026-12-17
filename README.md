@@ -27,7 +27,7 @@ Mangalore Taxi is a web-based taxi booking platform designed to make local and o
 ## 📂 Project Structure
 
 ```text
-MangaloreTaxi/
+finaldeploy/
 │
 ├── server.py
 ├── index.html
@@ -64,7 +64,7 @@ git clone YOUR_REPOSITORY_URL
 ### 2. Navigate to the Project Directory
 
 ```bash
-cd MangaloreTaxi
+cd finaldeploy
 ```
 
 ### 3. Create a Virtual Environment
