@@ -1,233 +1,557 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b1f33">
+
     <title>Admin Portal | Mangalore Taxi Corporation</title>
 
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/admin.css">
+
 </head>
+
 <body class="admin-body">
 
-    <!-- LOGIN GATE -->
+    <!-- =====================================
+         ADMIN LOGIN PAGE
+    ====================================== -->
+
     <section class="admin-login-wrap" id="adminLoginGate">
+
         <div class="admin-login-card">
-            <img src="assets/logo.jpeg" alt="Mangalore Taxi Corporation" class="login-logo">
+
+            <!-- Company Logo -->
+            <img
+                src="assets/upsampled_img_12257393793154081513.png"
+                alt="Mangalore Taxi Corporation"
+                class="login-logo"
+            >
+
             <span class="eyebrow">DISPATCH PORTAL</span>
+
             <h1>Admin Sign In</h1>
-            <p class="login-sub">Sign in with your authorized admin email and 6-digit OTP.</p>
 
-            <!-- EMAIL OTP FLOW -->
-            <div id="otpAuthPanel" class="login-form">
+            <p class="login-sub">
+                Sign in to manage your bookings and enquiries.
+            </p>
 
-                <form id="otpRequestForm" class="login-form">
-                    <div class="field">
-                        <label for="adminEmailInput">Authorized Admin Email</label>
-                        <input
-                            id="adminEmailInput"
-                            type="email"
-                            placeholder="Enter your admin email"
-                            required
-                        >
-                    </div>
-                    <button type="submit" id="sendOtpBtn" class="btn btn-accent btn-full">
-                        <span>Send 6-Digit OTP</span>
-                        <i class="fa-solid fa-paper-plane"></i>
-                    </button>
-                </form>
+            <!-- LOGIN FORM -->
+            <form id="passwordLoginForm" class="login-form">
 
-                <form id="otpVerifyForm" class="login-form" hidden>
-                    <p class="otp-sent-note" id="otpSentNote"></p>
-                    <div class="field">
-                        <label>Enter 6-Digit OTP</label>
-                        <div class="otp-pad" id="otpPad" role="group" aria-label="6-digit OTP">
-                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="OTP digit 1" required>
-                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="OTP digit 2" required>
-                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="OTP digit 3" required>
-                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="OTP digit 4" required>
-                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="OTP digit 5" required>
-                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="OTP digit 6" required>
-                        </div>
-                    </div>
-                    <button type="submit" id="verifyOtpBtn" class="btn btn-dark btn-full">
-                        <span>Verify &amp; Unlock</span>
-                        <i class="fa-solid fa-shield-check"></i>
-                    </button>
-                    <div class="otp-actions-row">
-                        <button type="button" id="resendOtpBtn" class="text-btn">Resend OTP</button>
-                        <button type="button" id="changeEmailBtn" class="text-btn">Change email</button>
-                    </div>
-                </form>
+                <!-- LOGIN NAME -->
+                <div class="field">
 
-                <p id="otpMessage" class="form-message" role="status" aria-live="polite"></p>
-            </div>
+                    <label for="loginEmailInput">
+                        Login Name
+                    </label>
 
+                    <input
+                        type="text"
+                        id="loginEmailInput"
+                        name="username"
+                        placeholder="Enter your login name"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="field">
+
+                    <label for="loginPasswordInput">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="loginPasswordInput"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+                <!-- SIGN IN -->
+                <button
+                    type="submit"
+                    id="passwordLoginBtn"
+                    class="btn btn-accent btn-full"
+                >
+
+                    <span>Sign In</span>
+
+                    <i class="fa-solid fa-lock"></i>
+
+                </button>
+
+                <!-- LOGIN MESSAGE -->
+                <p
+                    id="loginMessage"
+                    class="form-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+            <!-- BACK TO WEBSITE -->
             <div class="login-hint">
-                <a href="index.html">← Back to Website</a>
-            </div>
-        </div>
-    </section>
 
-    <!-- DASHBOARD -->
-    <div class="admin-shell" id="adminDashboard" hidden>
-        <header class="admin-header">
-            <div class="container admin-header-inner">
-                <a class="brand" href="index.html">
-                    <img class="brand-logo" src="assets/logo.jpeg" alt="Mangalore Taxi Corporation">
-                    <span class="brand-text">
-                        <strong>MANGALORE TAXI</strong>
-                        <span class="brand-sub">ADMIN PORTAL</span>
-                    </span>
+                <a href="index.html">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Website
                 </a>
 
-                <div class="admin-header-actions">
-                    <a href="index.html" class="btn btn-glass btn-sm">
-                        <i class="fa-solid fa-globe"></i>
-                        <span>View Website</span>
-                    </a>
-                    <button type="button" id="signOutBtn" class="btn btn-accent btn-sm">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        <span>Sign Out</span>
-                    </button>
-                </div>
             </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         ADMIN DASHBOARD
+    ====================================== -->
+
+    <div class="admin-shell" id="adminDashboard" hidden>
+
+        <!-- HEADER -->
+        <header class="admin-header">
+
+            <div class="container admin-header-inner">
+
+                <!-- BRAND -->
+                <a class="brand" href="index.html">
+
+                    <img
+                        class="brand-logo"
+                        src="assets/upsampled_img_12257393793154081513.png"
+                        alt="Mangalore Taxi Corporation"
+                    >
+
+                    <span class="brand-text">
+
+                        <strong>MANGALORE TAXI</strong>
+
+                        <span class="brand-sub">
+                            ADMIN PORTAL
+                        </span>
+
+                    </span>
+
+                </a>
+
+
+                <!-- HEADER ACTIONS -->
+                <div class="admin-header-actions">
+
+                    <a href="index.html"
+                       class="btn btn-glass btn-sm">
+
+                        <i class="fa-solid fa-globe"></i>
+
+                        <span>View Website</span>
+
+                    </a>
+
+                    <button
+                        type="button"
+                        id="signOutBtn"
+                        class="btn btn-accent btn-sm"
+                    >
+
+                        <i class="fa-solid fa-right-from-bracket"></i>
+
+                        <span>Sign Out</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
         </header>
 
+
+        <!-- =====================================
+             DASHBOARD CONTENT
+        ====================================== -->
+
         <main class="container admin-main">
-            <!-- Summary Cards -->
-            <section class="kpi-grid" aria-label="Booking statistics">
+
+
+            <!-- STATISTICS -->
+            <section class="kpi-grid"
+                     aria-label="Booking statistics">
+
+                <!-- TOTAL BOOKINGS -->
                 <article class="kpi-card">
-                    <div class="kpi-icon total"><i class="fa-solid fa-clipboard-list"></i></div>
+
+                    <div class="kpi-icon total">
+
+                        <i class="fa-solid fa-clipboard-list"></i>
+
+                    </div>
+
                     <div>
+
                         <small>Total Bookings</small>
+
                         <strong id="kpiTotal">0</strong>
+
                     </div>
+
                 </article>
+
+
+                <!-- PENDING -->
                 <article class="kpi-card">
-                    <div class="kpi-icon pending"><i class="fa-solid fa-clock"></i></div>
+
+                    <div class="kpi-icon pending">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                    </div>
+
                     <div>
+
                         <small>Pending</small>
+
                         <strong id="kpiPending">0</strong>
+
                     </div>
+
                 </article>
+
+
+                <!-- CONFIRMED -->
                 <article class="kpi-card">
-                    <div class="kpi-icon confirmed"><i class="fa-solid fa-circle-check"></i></div>
+
+                    <div class="kpi-icon confirmed">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
                     <div>
+
                         <small>Confirmed</small>
+
                         <strong id="kpiConfirmed">0</strong>
+
                     </div>
+
                 </article>
+
+
+                <!-- ENQUIRIES -->
                 <article class="kpi-card">
-                    <div class="kpi-icon enquiries"><i class="fa-solid fa-envelope-open-text"></i></div>
-                    <div>
-                        <small>Enquiries</small>
-                        <strong id="kpiEnquiries">0</strong>
+
+                    <div class="kpi-icon enquiries">
+
+                        <i class="fa-solid fa-envelope-open-text"></i>
+
                     </div>
+
+                    <div>
+
+                        <small>Enquiries</small>
+
+                        <strong id="kpiEnquiries">0</strong>
+
+                    </div>
+
                 </article>
+
             </section>
 
-            <!-- Tabs -->
+
+            <!-- =====================================
+                 DASHBOARD TABS
+            ====================================== -->
+
             <div class="admin-tabs">
-                <button type="button" class="tab-btn active" data-tab="bookings">
+
+                <button
+                    type="button"
+                    class="tab-btn active"
+                    data-tab="bookings"
+                >
+
                     <i class="fa-solid fa-taxi"></i>
+
                     <span>Bookings</span>
+
                 </button>
-                <button type="button" class="tab-btn" data-tab="enquiries">
+
+
+                <button
+                    type="button"
+                    class="tab-btn"
+                    data-tab="enquiries"
+                >
+
                     <i class="fa-solid fa-comments"></i>
+
                     <span>Contact Enquiries</span>
+
                 </button>
+
             </div>
 
-            <!-- BOOKINGS PANEL -->
+
+            <!-- =====================================
+                 BOOKINGS PANEL
+            ====================================== -->
+
             <section class="panel" id="bookingsPanel">
+
+
+                <!-- TOOLBAR -->
                 <div class="toolbar">
+
+
+                    <!-- SEARCH -->
                     <div class="search-box">
+
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        <input id="searchInput" type="search" placeholder="Search by Ref ID, name, phone, pickup, or drop...">
+
+                        <input
+                            id="searchInput"
+                            type="search"
+                            placeholder="Search by Ref ID, name, phone, pickup, or drop..."
+                        >
+
                     </div>
-                    <select id="statusFilter" aria-label="Filter by status">
+
+
+                    <!-- STATUS FILTER -->
+                    <select id="statusFilter"
+                            aria-label="Filter by status">
+
                         <option value="all">All Statuses</option>
+
                         <option value="Pending">Pending</option>
+
                         <option value="Confirmed">Confirmed</option>
+
                         <option value="Completed">Completed</option>
+
                         <option value="Cancelled">Cancelled</option>
+
                     </select>
-                    <select id="vehicleFilter" aria-label="Filter by vehicle">
+
+
+                    <!-- VEHICLE FILTER -->
+                    <select id="vehicleFilter"
+                            aria-label="Filter by vehicle">
+
                         <option value="all">All Vehicles</option>
+
                         <option value="Hatchback">Swift</option>
+
                         <option value="Sedan">Toyota Etios</option>
+
                         <option value="SUV">Toyota Rumion</option>
+
                         <option value="Innova">Toyota Innova</option>
-                        <option value="Innova / Innova Crysta">Innova Crysta</option>
+
+                        <option value="Innova / Innova Crysta">
+                            Innova Crysta
+                        </option>
+
                         <option value="Ertiga">Ertiga</option>
-                        <option value="Tempo Traveller">Tempo Traveller</option>
-                        <option value="Force Urbania">Force Urbania</option>
-                        <option value="Luxury Buses">Luxury Buses</option>
+
+                        <option value="Tempo Traveller">
+                            Tempo Traveller
+                        </option>
+
+                        <option value="Force Urbania">
+                            Force Urbania
+                        </option>
+
+                        <option value="Luxury Buses">
+                            Luxury Buses
+                        </option>
+
                     </select>
-                    <button type="button" id="exportCsvBtn" class="btn btn-dark btn-sm">
+
+
+                    <!-- EXPORT CSV -->
+                    <button
+                        type="button"
+                        id="exportCsvBtn"
+                        class="btn btn-dark btn-sm"
+                    >
+
                         <i class="fa-solid fa-file-csv"></i>
+
                         <span>Export CSV</span>
+
                     </button>
+
                 </div>
 
+
+                <!-- BOOKINGS TABLE -->
                 <div class="table-wrap">
+
                     <table class="data-table">
+
                         <thead>
+
                             <tr>
+
                                 <th>Ref ID</th>
+
                                 <th>Customer</th>
+
                                 <th>Route</th>
+
                                 <th>Schedule</th>
+
                                 <th>Vehicle</th>
+
                                 <th>Status</th>
+
                                 <th>Actions</th>
+
                             </tr>
+
                         </thead>
+
                         <tbody id="bookingsTableBody"></tbody>
+
                     </table>
+
                 </div>
 
-                <div class="empty-state" id="bookingsEmpty" hidden>
+
+                <!-- EMPTY BOOKINGS -->
+                <div class="empty-state"
+                     id="bookingsEmpty"
+                     hidden>
+
                     <i class="fa-solid fa-inbox"></i>
+
                     <h3>No bookings found</h3>
-                    <p>Bookings submitted on the main website appear here automatically.</p>
-                    <button type="button" id="seedSampleBtn" class="btn btn-outline-dark btn-sm">Load Sample Booking</button>
+
+                    <p>
+                        Bookings submitted on the main website
+                        appear here automatically.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="seedSampleBtn"
+                        class="btn btn-outline-dark btn-sm"
+                    >
+
+                        Load Sample Booking
+
+                    </button>
+
                 </div>
+
             </section>
 
-            <!-- ENQUIRIES PANEL -->
-            <section class="panel" id="enquiriesPanel" hidden>
+
+            <!-- =====================================
+                 ENQUIRIES PANEL
+            ====================================== -->
+
+            <section class="panel"
+                     id="enquiriesPanel"
+                     hidden>
+
+
                 <div class="table-wrap">
+
                     <table class="data-table">
+
                         <thead>
+
                             <tr>
+
                                 <th>ID</th>
+
                                 <th>Name</th>
+
                                 <th>Contact</th>
+
                                 <th>Message</th>
+
                                 <th>Received</th>
+
                                 <th>Actions</th>
+
                             </tr>
+
                         </thead>
+
                         <tbody id="enquiriesTableBody"></tbody>
+
                     </table>
+
                 </div>
-                <div class="empty-state" id="enquiriesEmpty" hidden>
+
+
+                <!-- EMPTY ENQUIRIES -->
+                <div class="empty-state"
+                     id="enquiriesEmpty"
+                     hidden>
+
                     <i class="fa-solid fa-envelope"></i>
+
                     <h3>No enquiries yet</h3>
-                    <p>Messages submitted via the Contact form on the website will appear here.</p>
+
+                    <p>
+                        Messages submitted via the Contact form
+                        on the website will appear here.
+                    </p>
+
                 </div>
+
             </section>
+
         </main>
+
     </div>
 
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- =====================================
+         TOAST NOTIFICATION
+    ====================================== -->
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- ADMIN JAVASCRIPT - LOAD ONLY ONCE -->
     <script src="js/admin.js"></script>
+
 </body>
 </html>

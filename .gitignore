@@ -2,3 +2,8 @@
 
 data/bookings.json
 data/enquiries.json
+__pycache__/
+*.py[cod]
+data/
+.env
+.venv/

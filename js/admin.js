@@ -1,6 +1,8 @@
+
 /* ==========================================
    MANGALORE TAXI CORPORATION
    Admin Portal Controller
+   Password Authentication Version
    ========================================== */
 
 (() => {
@@ -24,6 +26,7 @@
         }[ch]));
 
     let toastTimer;
+
     const showToast = (msg) => {
         const toastEl = $('#toast');
         if (!toastEl) return;
@@ -53,12 +56,15 @@
         if (authed) {
             sessionStorage.setItem(AUTH_KEY, '1');
             if (token) sessionStorage.setItem(TOKEN_KEY, token);
+
             if (loginGate) loginGate.hidden = true;
             if (dashboard) dashboard.hidden = false;
+
             renderAll();
         } else {
             sessionStorage.removeItem(AUTH_KEY);
             sessionStorage.removeItem(TOKEN_KEY);
+
             if (loginGate) loginGate.hidden = false;
             if (dashboard) dashboard.hidden = true;
         }
@@ -66,6 +72,7 @@
 
     const adminFetch = async (url, options = {}) => {
         const token = sessionStorage.getItem(TOKEN_KEY) || '';
+
         const res = await fetch(url, {
             ...options,
             headers: {
@@ -74,13 +81,282 @@
                 ...(options.headers || {})
             }
         });
+
         if (res.status === 401) {
             setAuthed(false);
-            showToast('Session expired. Please verify Email OTP again.');
+            showToast('Session expired. Please sign in again.');
             throw new Error('Unauthorized');
         }
+
         return res;
     };
+
+    /* ==========================================
+       PASSWORD LOGIN
+       ========================================== */
+
+    const passwordLoginForm = $('#passwordLoginForm');
+    const loginEmailInput = $('#loginEmailInput');
+    const loginPasswordInput = $('#loginPasswordInput');
+    const loginMessage = $('#loginMessage');
+
+    const forgotPasswordForm = $('#forgotPasswordForm');
+    const forgotEmailInput = $('#forgotEmailInput');
+    const forgotMessage = $('#forgotMessage');
+
+    const resetPasswordForm = $('#resetPasswordForm');
+    const newPasswordInput = $('#newPasswordInput');
+    const confirmPasswordInput = $('#confirmPasswordInput');
+    const resetMessage = $('#resetMessage');
+
+    const showForgotPasswordBtn = $('#showForgotPasswordBtn');
+    const backToLoginBtn = $('#backToLoginBtn');
+
+    const showMessage = (element, message, type = '') => {
+        if (!element) return;
+        element.textContent = message;
+        element.className = `form-message ${type}`.trim();
+    };
+
+    const showLoginPanel = (panel) => {
+        [
+            passwordLoginForm,
+            forgotPasswordForm,
+            resetPasswordForm
+        ].forEach((form) => {
+            if (form) form.hidden = form !== panel;
+        });
+    };
+
+    // Login
+    if (passwordLoginForm) {
+        passwordLoginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            showMessage(loginMessage, '');
+
+            const email = loginEmailInput?.value.trim() || '';
+            const password = loginPasswordInput?.value || '';
+            const button = $('#passwordLoginBtn');
+
+            if (!email || !password) {
+                showMessage(loginMessage, 'Enter your email and password.', 'error');
+                return;
+            }
+
+            if (button) button.disabled = true;
+
+            try {
+                const res = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok) {
+                    showMessage(
+                        loginMessage,
+                        data.error || 'Invalid email or password.',
+                        'error'
+                    );
+                    return;
+                }
+
+                if (!data.token) {
+                    throw new Error('Login server did not return a session token.');
+                }
+
+                setAuthed(true, data.token);
+                passwordLoginForm.reset();
+                showToast('Welcome to MTC Admin Portal');
+
+            } catch (error) {
+                showMessage(
+                    loginMessage,
+                    error.message || 'Cannot connect to login server.',
+                    'error'
+                );
+            } finally {
+                if (button) button.disabled = false;
+            }
+        });
+    }
+
+    // Open forgot password
+    if (showForgotPasswordBtn) {
+        showForgotPasswordBtn.addEventListener('click', () => {
+            if (forgotEmailInput && loginEmailInput) {
+                forgotEmailInput.value = loginEmailInput.value.trim();
+            }
+
+            showMessage(forgotMessage, '');
+            showLoginPanel(forgotPasswordForm);
+        });
+    }
+
+    // Back to login
+    if (backToLoginBtn) {
+        backToLoginBtn.addEventListener('click', () => {
+            showMessage(loginMessage, '');
+            showLoginPanel(passwordLoginForm);
+        });
+    }
+
+    // Request password reset
+    if (forgotPasswordForm) {
+        forgotPasswordForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            showMessage(forgotMessage, '');
+
+            const button = $('#forgotPasswordBtn');
+            if (button) button.disabled = true;
+
+            try {
+                const res = await fetch('/api/admin/forgot-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: forgotEmailInput?.value.trim() || ''
+                    })
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok) {
+                    showMessage(
+                        forgotMessage,
+                        data.error || 'Unable to request password reset.',
+                        'error'
+                    );
+                    return;
+                }
+
+                showMessage(
+                    forgotMessage,
+                    data.message || 'If the account exists, a reset link has been sent.',
+                    'success'
+                );
+
+            } catch (_) {
+                showMessage(
+                    forgotMessage,
+                    'Cannot connect to the server. Please try again.',
+                    'error'
+                );
+            } finally {
+                if (button) button.disabled = false;
+            }
+        });
+    }
+
+    // Submit new password from reset link
+    if (resetPasswordForm) {
+        resetPasswordForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            showMessage(resetMessage, '');
+
+            const password = newPasswordInput?.value || '';
+            const confirmPassword = confirmPasswordInput?.value || '';
+
+            const resetToken = new URLSearchParams(
+                window.location.search
+            ).get('reset_token');
+
+            if (!resetToken) {
+                showMessage(
+                    resetMessage,
+                    'Reset link is missing or invalid. Request a new link.',
+                    'error'
+                );
+                return;
+            }
+
+            if (password.length < 12) {
+                showMessage(
+                    resetMessage,
+                    'Password must contain at least 12 characters.',
+                    'error'
+                );
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showMessage(
+                    resetMessage,
+                    'Passwords do not match.',
+                    'error'
+                );
+                return;
+            }
+
+            const button = $('#resetPasswordBtn');
+            if (button) button.disabled = true;
+
+            try {
+                const res = await fetch('/api/admin/reset-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        token: resetToken,
+                        password
+                    })
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok) {
+                    showMessage(
+                        resetMessage,
+                        data.error || 'Password reset failed.',
+                        'error'
+                    );
+                    return;
+                }
+
+                resetPasswordForm.reset();
+
+                window.history.replaceState(
+                    {},
+                    document.title,
+                    window.location.pathname
+                );
+
+                showLoginPanel(passwordLoginForm);
+
+                showMessage(
+                    loginMessage,
+                    'Password changed successfully. Please sign in.',
+                    'success'
+                );
+
+            } catch (_) {
+                showMessage(
+                    resetMessage,
+                    'Cannot connect to the server. Please try again.',
+                    'error'
+                );
+            } finally {
+                if (button) button.disabled = false;
+            }
+        });
+    }
+
+    // Open reset screen when a valid reset URL is present.
+    const resetTokenFromUrl = new URLSearchParams(
+        window.location.search
+    ).get('reset_token');
+
+    if (resetTokenFromUrl) {
+        showLoginPanel(resetPasswordForm);
+    }
+
+    /* ==========================================
+       SIGN OUT
+       ========================================== */
 
     if (signOutBtn) {
         signOutBtn.addEventListener('click', () => {
@@ -89,180 +365,10 @@
         });
     }
 
-    /* Email OTP Flow */
-    const otpProviderPill = $('#otpProviderPill');
-    const otpRequestForm = $('#otpRequestForm');
-    const otpVerifyForm = $('#otpVerifyForm');
-    const adminEmailInput = $('#adminEmailInput');
-    const otpSentNote = $('#otpSentNote');
-    const otpMessage = $('#otpMessage');
-    const otpDigits = $$('.otp-digit');
-    const resendOtpBtn = $('#resendOtpBtn');
-    const changeEmailBtn = $('#changeEmailBtn');
-    let activeOtpEmail = '';
-    let resendTimer = null;
+    /* ==========================================
+       TABS
+       ========================================== */
 
-    const setOtpMsg = (msg, type = '') => {
-        if (!otpMessage) return;
-        otpMessage.textContent = msg;
-        otpMessage.className = `form-message ${type}`.trim();
-    };
-
-    const loadProviderStatus = async () => {
-        try {
-            const res = await fetch('/api/admin/config-status');
-            if (!res.ok) throw new Error('Status unavailable');
-            const data = await res.json();
-            if (adminEmailInput && data.admin_email && !adminEmailInput.value) {
-                adminEmailInput.value = data.admin_email;
-            }
-            if (otpProviderPill) {
-    otpProviderPill.style.display = 'none';
-            }else {
-                    otpProviderPill.classList.remove('ready');
-                    otpProviderPill.innerHTML = `<i class="fa-solid fa-circle-info"></i><span>Local Test Mode (add Brevo or Resend key in .env)</span>`;
-                }
-            }
-        } catch (_) {
-            if (otpProviderPill) {
-                otpProviderPill.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i><span>Start server.py to enable Email OTP</span>`;
-            }
-        }
-    };
-    loadProviderStatus();
-
-    const startResendCooldown = () => {
-        if (!resendOtpBtn) return;
-        let left = 30;
-        resendOtpBtn.disabled = true;
-        resendOtpBtn.textContent = `Resend OTP (${left}s)`;
-        clearInterval(resendTimer);
-        resendTimer = setInterval(() => {
-            left -= 1;
-            if (left <= 0) {
-                clearInterval(resendTimer);
-                resendOtpBtn.disabled = false;
-                resendOtpBtn.textContent = 'Resend OTP';
-            } else {
-                resendOtpBtn.textContent = `Resend OTP (${left}s)`;
-            }
-        }, 1000);
-    };
-
-    const requestOtp = async (email) => {
-        setOtpMsg('');
-        const sendBtn = $('#sendOtpBtn');
-        if (sendBtn) sendBtn.disabled = true;
-        try {
-            const res = await fetch('/api/admin/send-otp', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email })
-            });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) {
-                setOtpMsg(data.error || 'Failed to send OTP.', 'error');
-                return;
-            }
-            activeOtpEmail = email;
-            if (otpRequestForm) otpRequestForm.hidden = true;
-            if (otpVerifyForm) otpVerifyForm.hidden = false;
-            if (otpSentNote) {
-                otpSentNote.textContent = data.dev_otp
-                    ? `${data.message} Test OTP: ${data.dev_otp}`
-                    : data.message;
-            }
-            otpDigits.forEach((d) => { d.value = ''; });
-            otpDigits[0]?.focus();
-            startResendCooldown();
-            showToast(data.dev_otp ? `Local Test OTP: ${data.dev_otp}` : 'OTP sent to your email');
-        } catch (_) {
-            setOtpMsg('Cannot reach OTP server. Make sure server.py is running.', 'error');
-        } finally {
-            if (sendBtn) sendBtn.disabled = false;
-        }
-    };
-
-    if (otpRequestForm) {
-        otpRequestForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const email = adminEmailInput?.value.trim() || '';
-            requestOtp(email);
-        });
-    }
-
-    if (resendOtpBtn) {
-        resendOtpBtn.addEventListener('click', () => {
-            if (activeOtpEmail) requestOtp(activeOtpEmail);
-        });
-    }
-
-    if (changeEmailBtn) {
-        changeEmailBtn.addEventListener('click', () => {
-            clearInterval(resendTimer);
-            if (otpVerifyForm) otpVerifyForm.hidden = true;
-            if (otpRequestForm) otpRequestForm.hidden = false;
-            setOtpMsg('');
-        });
-    }
-
-    /* 6-Digit OTP Pad Navigation */
-    otpDigits.forEach((input, idx) => {
-        input.addEventListener('input', () => {
-            input.value = input.value.replace(/\D/g, '').slice(0, 1);
-            if (input.value && idx < otpDigits.length - 1) {
-                otpDigits[idx + 1].focus();
-            }
-        });
-        input.addEventListener('keydown', (e) => {
-            if (e.key === 'Backspace' && !input.value && idx > 0) {
-                otpDigits[idx - 1].focus();
-            }
-        });
-        input.addEventListener('paste', (e) => {
-            const pasted = (e.clipboardData?.getData('text') || '').replace(/\D/g, '').slice(0, 6);
-            if (!pasted) return;
-            e.preventDefault();
-            pasted.split('').forEach((ch, i) => {
-                if (otpDigits[i]) otpDigits[i].value = ch;
-            });
-            otpDigits[Math.min(pasted.length, 5)]?.focus();
-        });
-    });
-
-    if (otpVerifyForm) {
-        otpVerifyForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            setOtpMsg('');
-            const otp = otpDigits.map((d) => d.value).join('');
-            if (otp.length !== 6) {
-                setOtpMsg('Please enter all 6 digits.', 'error');
-                return;
-            }
-            const verifyBtn = $('#verifyOtpBtn');
-            if (verifyBtn) verifyBtn.disabled = true;
-            try {
-                const res = await fetch('/api/admin/verify-otp', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: activeOtpEmail, otp })
-                });
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok) {
-                    setOtpMsg(data.error || 'OTP verification failed.', 'error');
-                    return;
-                }
-                setAuthed(true, data.token || '');
-                showToast('Email OTP verified! Welcome to Admin Portal.');
-            } catch (_) {
-                setOtpMsg('Verification request failed.', 'error');
-            } finally {
-                if (verifyBtn) verifyBtn.disabled = false;
-            }
-        });
-    }
-
-    /* Tabs */
     const tabBtns = $$('.tab-btn');
     const bookingsPanel = $('#bookingsPanel');
     const enquiriesPanel = $('#enquiriesPanel');
@@ -270,20 +376,32 @@
     tabBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
             const tab = btn.dataset.tab;
-            tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+
+            tabBtns.forEach((b) => {
+                b.classList.toggle('active', b === btn);
+            });
+
             if (bookingsPanel) bookingsPanel.hidden = tab !== 'bookings';
             if (enquiriesPanel) enquiriesPanel.hidden = tab !== 'enquiries';
         });
     });
 
-    /* Filters */
+    /* ==========================================
+       FILTERS
+       ========================================== */
+
     const searchInput = $('#searchInput');
     const statusFilter = $('#statusFilter');
     const vehicleFilter = $('#vehicleFilter');
 
     const renderKPIs = (bookings, enquiries) => {
-        const pending = bookings.filter((b) => (b.status || 'Pending') === 'Pending').length;
-        const confirmed = bookings.filter((b) => b.status === 'Confirmed').length;
+        const pending = bookings.filter(
+            (b) => (b.status || 'Pending') === 'Pending'
+        ).length;
+
+        const confirmed = bookings.filter(
+            (b) => b.status === 'Confirmed'
+        ).length;
 
         if ($('#kpiTotal')) $('#kpiTotal').textContent = String(bookings.length);
         if ($('#kpiPending')) $('#kpiPending').textContent = String(pending);
@@ -299,17 +417,31 @@
 
         const filtered = allBookings.filter((b) => {
             const status = b.status || 'Pending';
-            const matchesStatus = statusVal === 'all' || status === statusVal;
-            const matchesVehicle = vehicleVal === 'all' || b.vehicle === vehicleVal;
-            const haystack = [b.refId, b.customer_name, b.phone, b.pickup, b.drop, b.vehicle, b.trip_type]
-                .join(' ')
-                .toLowerCase();
+
+            const matchesStatus =
+                statusVal === 'all' || status === statusVal;
+
+            const matchesVehicle =
+                vehicleVal === 'all' || b.vehicle === vehicleVal;
+
+            const haystack = [
+                b.refId,
+                b.customer_name,
+                b.phone,
+                b.pickup,
+                b.drop,
+                b.vehicle,
+                b.trip_type
+            ].join(' ').toLowerCase();
+
             const matchesQuery = !query || haystack.includes(query);
+
             return matchesStatus && matchesVehicle && matchesQuery;
         });
 
         const tbody = $('#bookingsTableBody');
         const emptyEl = $('#bookingsEmpty');
+
         if (!tbody) return;
 
         if (!filtered.length) {
@@ -317,12 +449,18 @@
             if (emptyEl) emptyEl.hidden = false;
             return;
         }
+
         if (emptyEl) emptyEl.hidden = true;
 
         tbody.innerHTML = filtered.map((b) => {
             const status = b.status || 'Pending';
-            const waMsg = `Hello ${b.customer_name}, regarding your Mangalore Taxi Corporation booking (${b.refId}) for ${b.travel_date} at ${b.pickup_time}: `;
-            const waUrl = `https://wa.me/91${String(b.phone || '').replace(/\D/g, '')}?text=${encodeURIComponent(waMsg)}`;
+
+            const waMsg =
+                `Hello ${b.customer_name}, regarding your Mangalore Taxi Corporation booking (${b.refId}) for ${b.travel_date} at ${b.pickup_time}: `;
+
+            const waUrl =
+                `https://wa.me/91${String(b.phone || '').replace(/\D/g, '')}?text=${encodeURIComponent(waMsg)}`;
+
             return `
                 <tr>
                     <td><span class="ref-badge">${escapeHtml(b.refId)}</span></td>
@@ -343,7 +481,10 @@
                         <span class="sub-cell">${escapeHtml(b.passengers)} pax${b.luggage ? ` • ${escapeHtml(b.luggage)}` : ''}</span>
                     </td>
                     <td>
-                        <select class="status-select" data-ref="${escapeHtml(b.refId)}" data-status="${escapeHtml(status)}" aria-label="Status for ${escapeHtml(b.refId)}">
+                        <select class="status-select"
+                                data-ref="${escapeHtml(b.refId)}"
+                                data-status="${escapeHtml(status)}"
+                                aria-label="Status for ${escapeHtml(b.refId)}">
                             ${['Pending', 'Confirmed', 'Completed', 'Cancelled']
                                 .map((s) => `<option value="${s}" ${s === status ? 'selected' : ''}>${s}</option>`)
                                 .join('')}
@@ -351,10 +492,19 @@
                     </td>
                     <td>
                         <div class="action-group">
-                            <a class="icon-btn wa" href="${waUrl}" target="_blank" rel="noopener" title="Message on WhatsApp" aria-label="Message ${escapeHtml(b.customer_name)} on WhatsApp">
+                            <a class="icon-btn wa"
+                               href="${waUrl}"
+                               target="_blank"
+                               rel="noopener"
+                               title="Message on WhatsApp"
+                               aria-label="Message ${escapeHtml(b.customer_name)} on WhatsApp">
                                 <i class="fa-brands fa-whatsapp"></i>
                             </a>
-                            <button type="button" class="icon-btn del" data-delete-booking="${escapeHtml(b.refId)}" title="Delete booking" aria-label="Delete ${escapeHtml(b.refId)}">
+                            <button type="button"
+                                    class="icon-btn del"
+                                    data-delete-booking="${escapeHtml(b.refId)}"
+                                    title="Delete booking"
+                                    aria-label="Delete ${escapeHtml(b.refId)}">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
                         </div>
@@ -364,10 +514,15 @@
         }).join('');
     };
 
+    /* ==========================================
+       ENQUIRIES
+       ========================================== */
+
     const renderEnquiries = () => {
         const enquiries = readList(ENQUIRIES_KEY);
         const tbody = $('#enquiriesTableBody');
         const emptyEl = $('#enquiriesEmpty');
+
         if (!tbody) return;
 
         if (!enquiries.length) {
@@ -375,6 +530,7 @@
             if (emptyEl) emptyEl.hidden = false;
             return;
         }
+
         if (emptyEl) emptyEl.hidden = true;
 
         tbody.innerHTML = enquiries.map((enq) => `
@@ -385,13 +541,21 @@
                 <td>${escapeHtml(enq.message)}</td>
                 <td><span class="sub-cell">${escapeHtml(new Date(enq.createdAt).toLocaleString())}</span></td>
                 <td>
-                    <button type="button" class="icon-btn del" data-delete-enquiry="${escapeHtml(enq.id)}" title="Delete enquiry" aria-label="Delete enquiry ${escapeHtml(enq.id)}">
+                    <button type="button"
+                            class="icon-btn del"
+                            data-delete-enquiry="${escapeHtml(enq.id)}"
+                            title="Delete enquiry"
+                            aria-label="Delete enquiry ${escapeHtml(enq.id)}">
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </td>
             </tr>
         `).join('');
     };
+
+    /* ==========================================
+       LOAD DASHBOARD DATA
+       ========================================== */
 
     const renderAll = async () => {
         let bookings = readList(BOOKINGS_KEY);
@@ -402,20 +566,25 @@
                 adminFetch('/api/admin/bookings'),
                 adminFetch('/api/admin/enquiries')
             ]);
+
             if (bRes.ok) {
                 const bData = await bRes.json();
+
                 if (Array.isArray(bData.bookings)) {
                     bookings = bData.bookings;
                     writeList(BOOKINGS_KEY, bookings);
                 }
             }
+
             if (eRes.ok) {
                 const eData = await eRes.json();
+
                 if (Array.isArray(eData.enquiries)) {
                     enquiries = eData.enquiries;
                     writeList(ENQUIRIES_KEY, enquiries);
                 }
             }
+
         } catch (err) {
             if (err && err.message === 'Unauthorized') return;
         }
@@ -425,68 +594,119 @@
         renderEnquiries();
     };
 
-    [searchInput, statusFilter, vehicleFilter].filter(Boolean).forEach((el) => {
-        el.addEventListener('input', renderBookings);
-        el.addEventListener('change', renderBookings);
-    });
+    [searchInput, statusFilter, vehicleFilter]
+        .filter(Boolean)
+        .forEach((el) => {
+            el.addEventListener('input', renderBookings);
+            el.addEventListener('change', renderBookings);
+        });
 
-    /* Status Change & Delete Delegation */
+    /* ==========================================
+       BOOKING STATUS CHANGE
+       ========================================== */
+
     document.addEventListener('change', async (e) => {
         const select = e.target.closest('.status-select');
         if (!select) return;
+
         const refId = select.dataset.ref;
         const nextStatus = select.value;
+
         try {
-            const res = await adminFetch(`/api/admin/bookings/${encodeURIComponent(refId)}`, {
-                method: 'PATCH',
-                body: JSON.stringify({ status: nextStatus })
-            });
+            const res = await adminFetch(
+                `/api/admin/bookings/${encodeURIComponent(refId)}`,
+                {
+                    method: 'PATCH',
+                    body: JSON.stringify({ status: nextStatus })
+                }
+            );
+
             if (!res.ok) throw new Error('Update failed');
+
         } catch (err) {
             if (err && err.message === 'Unauthorized') return;
+            showToast('Could not update booking status');
+            return;
         }
+
         const bookings = readList(BOOKINGS_KEY).map((b) =>
             b.refId === refId ? { ...b, status: nextStatus } : b
         );
+
         writeList(BOOKINGS_KEY, bookings);
         select.dataset.status = nextStatus;
+
         renderKPIs(bookings, readList(ENQUIRIES_KEY));
         showToast(`Updated ${refId} to ${nextStatus}`);
     });
 
+    /* ==========================================
+       DELETE BOOKINGS AND ENQUIRIES
+       ========================================== */
+
     document.addEventListener('click', async (e) => {
         const delBooking = e.target.closest('[data-delete-booking]');
+
         if (delBooking) {
             const refId = delBooking.dataset.deleteBooking;
+
             try {
-                await adminFetch(`/api/admin/bookings/${encodeURIComponent(refId)}`, { method: 'DELETE' });
+                const res = await adminFetch(
+                    `/api/admin/bookings/${encodeURIComponent(refId)}`,
+                    { method: 'DELETE' }
+                );
+
+                if (!res.ok) throw new Error('Delete failed');
+
             } catch (err) {
                 if (err && err.message === 'Unauthorized') return;
+                showToast('Could not delete booking');
+                return;
             }
-            const bookings = readList(BOOKINGS_KEY).filter((b) => b.refId !== refId);
+
+            const bookings = readList(BOOKINGS_KEY)
+                .filter((b) => b.refId !== refId);
+
             writeList(BOOKINGS_KEY, bookings);
-            renderAll();
+            await renderAll();
             showToast(`Deleted booking ${refId}`);
             return;
         }
 
         const delEnq = e.target.closest('[data-delete-enquiry]');
+
         if (delEnq) {
             const id = delEnq.dataset.deleteEnquiry;
+
             try {
-                await adminFetch(`/api/admin/enquiries/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                const res = await adminFetch(
+                    `/api/admin/enquiries/${encodeURIComponent(id)}`,
+                    { method: 'DELETE' }
+                );
+
+                if (!res.ok) throw new Error('Delete failed');
+
             } catch (err) {
                 if (err && err.message === 'Unauthorized') return;
+                showToast('Could not delete enquiry');
+                return;
             }
-            const enquiries = readList(ENQUIRIES_KEY).filter((item) => item.id !== id);
+
+            const enquiries = readList(ENQUIRIES_KEY)
+                .filter((item) => item.id !== id);
+
             writeList(ENQUIRIES_KEY, enquiries);
-            renderAll();
+            await renderAll();
             showToast(`Deleted enquiry ${id}`);
         }
     });
 
-    /* Seed Sample Booking */
+    /* ==========================================
+       SAMPLE BOOKING
+       ========================================== */
+
     const seedBtn = $('#seedSampleBtn');
+
     if (seedBtn) {
         seedBtn.addEventListener('click', async () => {
             const sample = {
@@ -505,53 +725,90 @@
                 luggage: '3 suitcases',
                 createdAt: new Date().toISOString()
             };
+
             try {
-                await fetch('/api/bookings', {
+                const res = await fetch('/api/bookings', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(sample)
                 });
+
+                if (!res.ok) throw new Error('Save failed');
+
             } catch (_) {
-                // Fallback to localStorage below
+                showToast('Could not save sample booking to server');
+                return;
             }
-            const existing = readList(BOOKINGS_KEY);
-            existing.unshift(sample);
-            writeList(BOOKINGS_KEY, existing);
-            renderAll();
+
+            await renderAll();
             showToast('Sample booking loaded');
         });
     }
 
-    /* Export CSV */
+    /* ==========================================
+       EXPORT BOOKINGS CSV
+       ========================================== */
+
     const exportCsvBtn = $('#exportCsvBtn');
+
     if (exportCsvBtn) {
         exportCsvBtn.addEventListener('click', () => {
             const bookings = readList(BOOKINGS_KEY);
+
             if (!bookings.length) {
                 showToast('No bookings to export');
                 return;
             }
-            const headers = ['Ref ID', 'Status', 'Name', 'Phone', 'Email', 'Trip Type', 'Pickup', 'Drop', 'Date', 'Time', 'Vehicle', 'Passengers', 'Luggage'];
-            const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+
+            const headers = [
+                'Ref ID', 'Status', 'Name', 'Phone', 'Email',
+                'Trip Type', 'Pickup', 'Drop', 'Date', 'Time',
+                'Vehicle', 'Passengers', 'Luggage'
+            ];
+
+            const csvCell = (val) =>
+                `"${String(val ?? '').replace(/"/g, '""')}"`;
+
             const rows = bookings.map((b) => [
-                b.refId, b.status || 'Pending', b.customer_name, b.phone, b.email,
-                b.trip_type, b.pickup, b.drop, b.travel_date, b.pickup_time,
-                b.vehicle, b.passengers, b.luggage
+                b.refId,
+                b.status || 'Pending',
+                b.customer_name,
+                b.phone,
+                b.email,
+                b.trip_type,
+                b.pickup,
+                b.drop,
+                b.travel_date,
+                b.pickup_time,
+                b.vehicle,
+                b.passengers,
+                b.luggage
             ].map(csvCell).join(','));
 
-            const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const blob = new Blob(
+                [[headers.join(','), ...rows].join('\n')],
+                { type: 'text/csv;charset=utf-8;' }
+            );
+
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
+
             a.href = url;
             a.download = `mangalore-taxi-bookings-${new Date().toISOString().slice(0, 10)}.csv`;
             a.click();
+
             URL.revokeObjectURL(url);
             showToast('Exported bookings CSV');
         });
     }
 
-    /* Init */
+    /* ==========================================
+       INITIALIZE
+       ========================================== */
+
     setAuthed(
-        sessionStorage.getItem(AUTH_KEY) === '1' && Boolean(sessionStorage.getItem(TOKEN_KEY))
+        sessionStorage.getItem(AUTH_KEY) === '1' &&
+        Boolean(sessionStorage.getItem(TOKEN_KEY))
     );
+
 })();
