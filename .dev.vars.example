@@ -1,0 +1,15 @@
+# Local development secrets for `npm run dev` (wrangler dev)
+# Copy this file to `.dev.vars` and fill in your real values.
+# NEVER commit `.dev.vars` to git!
+
+# Admin login credentials
+ADMIN_EMAIL=admin_email
+ADMIN_PASSWORD=change-me-to-a-strong-password-12plus-chars
+
+# Random secret string for signing admin session tokens (e.g. `openssl rand -hex 32`)
+SESSION_SECRET=change-me-to-a-random-32-byte-secret
+
+# Supabase (Database for live bookings & enquiries)
+# Get from Supabase -> Project Settings -> API
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key

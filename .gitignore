@@ -1,9 +1,11 @@
 .env
+.dev.vars
+.wrangler/
+node_modules/
 
 data/bookings.json
 data/enquiries.json
 __pycache__/
 *.py[cod]
 data/
-.env
 .venv/

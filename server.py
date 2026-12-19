@@ -457,7 +457,7 @@ class AppHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(
             *args,
-            directory=str(BASE_DIR),
+            directory=str(BASE_DIR / "public"),
             **kwargs
         )
 
