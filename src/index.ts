@@ -10,8 +10,6 @@ const VALID_BOOKING_STATUSES = new Set([
 interface WorkerEnv extends Env {
   ADMIN_PASSWORD?: string;
   SESSION_SECRET?: string;
-  SUPABASE_URL?: string;
-  SUPABASE_SERVICE_ROLE_KEY?: string;
 }
 
 interface SessionPayload {
@@ -21,31 +19,31 @@ interface SessionPayload {
 }
 
 interface BookingDbRow {
-  ref_id?: string;
-  status?: string;
-  customer_name?: string;
-  phone?: string;
-  email?: string;
-  trip_type?: string;
-  pickup?: string;
-  drop_location?: string;
-  travel_date?: string;
-  pickup_time?: string;
-  vehicle?: string;
-  passengers?: string;
-  luggage?: string;
-  rental_duration?: string;
-  additional_requirements?: string;
-  special_instructions?: string;
-  created_at?: string;
+  ref_id: string;
+  status: string;
+  customer_name: string;
+  phone: string;
+  email: string | null;
+  trip_type: string;
+  pickup: string;
+  drop_location: string;
+  travel_date: string;
+  pickup_time: string;
+  vehicle: string;
+  passengers: string;
+  luggage: string | null;
+  rental_duration: string | null;
+  additional_requirements: string | null;
+  special_instructions: string | null;
+  created_at: string;
 }
 
 interface EnquiryDbRow {
-  id?: string;
-  name?: string;
-  contact?: string;
-  message?: string;
-  created_at?: string;
+  id: string;
+  name: string;
+  contact: string;
+  message: string;
+  created_at: string;
 }
 
 function jsonResponse(data: Record<string, unknown>, status = 200): Response {
@@ -208,65 +206,6 @@ function randomFourDigits(): number {
   return 1000 + (buf[0] % 9000);
 }
 
-function getSupabaseConfig(env: WorkerEnv): {
-  url: string;
-  key: string;
-} | null {
-  const url = (env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
-  const key = (env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
-  if (!url || !key) return null;
-  return { url, key };
-}
-
-async function supabaseRequest<T>(
-  env: WorkerEnv,
-  method: string,
-  endpoint: string,
-  payload?: Record<string, unknown>,
-): Promise<{ ok: true; data: T } | { ok: false; status: number; error: string }> {
-  const cfg = getSupabaseConfig(env);
-  if (!cfg) {
-    return {
-      ok: false,
-      status: 503,
-      error:
-        "Supabase is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY secrets.",
-    };
-  }
-
-  try {
-    const res = await fetch(`${cfg.url}/rest/v1/${endpoint}`, {
-      method,
-      headers: {
-        apikey: cfg.key,
-        Authorization: `Bearer ${cfg.key}`,
-        "Content-Type": "application/json",
-        Prefer: "return=representation",
-      },
-      body: payload !== undefined ? JSON.stringify(payload) : undefined,
-    });
-
-    const raw = (await res.text()).trim();
-    if (!res.ok) {
-      return {
-        ok: false,
-        status: 502,
-        error: `Supabase error (${res.status}): ${raw.slice(0, 240)}`,
-      };
-    }
-
-    const data = (raw ? JSON.parse(raw) : []) as T;
-    return { ok: true, data };
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return {
-      ok: false,
-      status: 502,
-      error: `Supabase request failed: ${msg}`,
-    };
-  }
-}
-
 function dbToBooking(row: BookingDbRow): Record<string, string> {
   return {
     refId: row.ref_id || "",
@@ -289,7 +228,11 @@ function dbToBooking(row: BookingDbRow): Record<string, string> {
   };
 }
 
-function strField(body: Record<string, unknown>, key: string, fallback = ""): string {
+function strField(
+  body: Record<string, unknown>,
+  key: string,
+  fallback = "",
+): string {
   const val = body[key];
   if (val === undefined || val === null) return fallback;
   return String(val).trim();
@@ -360,37 +303,38 @@ async function handleCreateBooking(
   const refId =
     strField(body, "refId") ||
     `MTC-${new Date().getUTCFullYear()}-${randomFourDigits()}`;
+  const createdAt = new Date().toISOString();
 
-  const dbPayload = {
-    ref_id: refId,
-    status: strField(body, "status", "Pending") || "Pending",
-    customer_name: strField(body, "customer_name"),
-    phone: strField(body, "phone"),
-    email: strField(body, "email"),
-    trip_type: strField(body, "trip_type"),
-    pickup: strField(body, "pickup"),
-    drop_location: strField(body, "drop"),
-    travel_date: strField(body, "travel_date"),
-    pickup_time: strField(body, "pickup_time"),
-    vehicle: strField(body, "vehicle"),
-    passengers: strField(body, "passengers", "1") || "1",
-    luggage: strField(body, "luggage"),
-    rental_duration: strField(body, "rental_duration"),
-    additional_requirements: strField(body, "additional_requirements"),
-    special_instructions: strField(body, "special_instructions"),
-  };
+  await env.DB.prepare(
+    `INSERT OR REPLACE INTO bookings (
+      ref_id, status, customer_name, phone, email, trip_type,
+      pickup, drop_location, travel_date, pickup_time, vehicle,
+      passengers, luggage, rental_duration, additional_requirements,
+      special_instructions, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  )
+    .bind(
+      refId,
+      strField(body, "status", "Pending") || "Pending",
+      strField(body, "customer_name"),
+      strField(body, "phone"),
+      strField(body, "email"),
+      strField(body, "trip_type"),
+      strField(body, "pickup"),
+      strField(body, "drop"),
+      strField(body, "travel_date"),
+      strField(body, "pickup_time"),
+      strField(body, "vehicle"),
+      strField(body, "passengers", "1") || "1",
+      strField(body, "luggage"),
+      strField(body, "rental_duration"),
+      strField(body, "additional_requirements"),
+      strField(body, "special_instructions"),
+      createdAt,
+    )
+    .run();
 
-  const result = await supabaseRequest<BookingDbRow[]>(
-    env,
-    "POST",
-    "bookings",
-    dbPayload,
-  );
-  if (!result.ok) {
-    return jsonResponse({ error: result.error }, result.status);
-  }
-
-  return jsonResponse({ ok: true, refId, storage: "supabase" }, 201);
+  return jsonResponse({ ok: true, refId, storage: "d1" }, 201);
 }
 
 async function handleCreateEnquiry(
@@ -410,18 +354,16 @@ async function handleCreateEnquiry(
   }
 
   const id = strField(body, "id") || `ENQ-${randomFourDigits()}`;
+  const createdAt = new Date().toISOString();
 
-  const result = await supabaseRequest<EnquiryDbRow[]>(
-    env,
-    "POST",
-    "enquiries",
-    { id, name, contact, message },
-  );
-  if (!result.ok) {
-    return jsonResponse({ error: result.error }, result.status);
-  }
+  await env.DB.prepare(
+    `INSERT OR REPLACE INTO enquiries (id, name, contact, message, created_at)
+     VALUES (?, ?, ?, ?, ?)`,
+  )
+    .bind(id, name, contact, message, createdAt)
+    .run();
 
-  return jsonResponse({ ok: true, id, storage: "supabase" }, 201);
+  return jsonResponse({ ok: true, id, storage: "d1" }, 201);
 }
 
 async function handleApiRequest(
@@ -447,17 +389,13 @@ async function handleApiRequest(
     const authErr = await requireAdmin(request, env);
     if (authErr) return authErr;
 
-    const result = await supabaseRequest<BookingDbRow[]>(
-      env,
-      "GET",
-      "bookings?select=*&order=created_at.desc&limit=200",
-    );
-    if (!result.ok) {
-      return jsonResponse({ error: result.error }, result.status);
-    }
+    const { results } = await env.DB.prepare(
+      "SELECT * FROM bookings ORDER BY created_at DESC LIMIT 200",
+    ).all<BookingDbRow>();
+
     return jsonResponse({
-      bookings: result.data.map(dbToBooking),
-      storage: "supabase",
+      bookings: results.map(dbToBooking),
+      storage: "d1",
     });
   }
 
@@ -465,22 +403,19 @@ async function handleApiRequest(
     const authErr = await requireAdmin(request, env);
     if (authErr) return authErr;
 
-    const result = await supabaseRequest<EnquiryDbRow[]>(
-      env,
-      "GET",
-      "enquiries?select=*&order=created_at.desc&limit=200",
-    );
-    if (!result.ok) {
-      return jsonResponse({ error: result.error }, result.status);
-    }
-    const enquiries = result.data.map((r) => ({
+    const { results } = await env.DB.prepare(
+      "SELECT * FROM enquiries ORDER BY created_at DESC LIMIT 200",
+    ).all<EnquiryDbRow>();
+
+    const enquiries = results.map((r) => ({
       id: r.id || "",
       name: r.name || "",
       contact: r.contact || "",
       message: r.message || "",
       createdAt: r.created_at || "",
     }));
-    return jsonResponse({ enquiries, storage: "supabase" });
+
+    return jsonResponse({ enquiries, storage: "d1" });
   }
 
   if (pathname.startsWith("/api/admin/bookings/")) {
@@ -500,28 +435,20 @@ async function handleApiRequest(
       if (!VALID_BOOKING_STATUSES.has(status)) {
         return jsonResponse({ error: "Invalid booking status." }, 400);
       }
-      const result = await supabaseRequest<BookingDbRow[]>(
-        env,
-        "PATCH",
-        `bookings?ref_id=eq.${encodeURIComponent(refId)}`,
-        { status },
-      );
-      if (!result.ok) {
-        return jsonResponse({ error: result.error }, result.status);
-      }
-      return jsonResponse({ ok: true, storage: "supabase" });
+
+      await env.DB.prepare("UPDATE bookings SET status = ? WHERE ref_id = ?")
+        .bind(status, refId)
+        .run();
+
+      return jsonResponse({ ok: true, storage: "d1" });
     }
 
     if (method === "DELETE") {
-      const result = await supabaseRequest<BookingDbRow[]>(
-        env,
-        "DELETE",
-        `bookings?ref_id=eq.${encodeURIComponent(refId)}`,
-      );
-      if (!result.ok) {
-        return jsonResponse({ error: result.error }, result.status);
-      }
-      return jsonResponse({ ok: true, storage: "supabase" });
+      await env.DB.prepare("DELETE FROM bookings WHERE ref_id = ?")
+        .bind(refId)
+        .run();
+
+      return jsonResponse({ ok: true, storage: "d1" });
     }
   }
 
@@ -536,15 +463,11 @@ async function handleApiRequest(
       return jsonResponse({ error: "Missing enquiry ID." }, 400);
     }
 
-    const result = await supabaseRequest<EnquiryDbRow[]>(
-      env,
-      "DELETE",
-      `enquiries?id=eq.${encodeURIComponent(enqId)}`,
-    );
-    if (!result.ok) {
-      return jsonResponse({ error: result.error }, result.status);
-    }
-    return jsonResponse({ ok: true, storage: "supabase" });
+    await env.DB.prepare("DELETE FROM enquiries WHERE id = ?")
+      .bind(enqId)
+      .run();
+
+    return jsonResponse({ ok: true, storage: "d1" });
   }
 
   return jsonResponse({ error: "Endpoint not found" }, 404);

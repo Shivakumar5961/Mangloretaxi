@@ -13,6 +13,14 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mangalore-taxi-db",
+      "database_id": "e3baf872-6a44-4e69-836c-8962b322fb30",
+      "migrations_dir": "./migrations"
+    }
+  ],
   "vars": {
     "ADMIN_EMAIL": "mangloretaxicorporation23@gmail.com"
   }
