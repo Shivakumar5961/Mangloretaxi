@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1f33">
+    <meta name="description" content="Book reliable local, airport, and outstation taxi rides across Mangaluru and Coastal Karnataka with Mangalore Taxi Corporation.">
+    <title>Mangalore Taxi Corporation | Every Journey, Made Better</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- HEADER -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <a class="brand" href="#home" aria-label="Mangalore Taxi Corporation Home">
+                <img class="brand-logo" src="assets/upsampled_img_12257393793154081513.png" alt="Mangalore Taxi Corporation Logo">
+                <span class="brand-text">
+                    <strong>MANGALORE TAXI</strong>
+                    <span class="brand-sub">CORPORATION</span>
+                    <small>YOUR RIDE. YOUR WAY.</small>
+                </span>
+            </a>
+
+            <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#vehicles" class="nav-link">Fleet</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#booking" class="btn btn-accent nav-cta">
+                    <span>Book a Ride</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-bg">
+                <img src="assets/hero-fleet.jpg" alt="Mangalore Taxi Corporation Fleet" class="hero-img">
+                <div class="hero-overlay"></div>
+                <div class="hero-glow"></div>
+            </div>
+
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="live-badge reveal-up">
+                        <span class="pulse-dot"></span>
+                        <span>24/7 Dispatch Active • Mangaluru &amp; Coastal Karnataka</span>
+                    </div>
+
+                    <h1 class="hero-title reveal-up" style="--delay: 0.1s">
+                        Your Journey, Our Responsibility —
+                        <span class="text-gradient">Ride with Confidence.</span>
+                    </h1>
+
+                    <p class="hero-subtitle reveal-up" style="--delay: 0.2s">
+                        Reliable local cabs, on-time Mangaluru Airport (IXE) transfers, and comfortable outstation journeys with vetted professional drivers.
+                    </p>
+
+                    <div class="hero-actions reveal-up" style="--delay: 0.3s">
+                        <a href="#booking" class="btn btn-accent btn-lg">
+                            <span>Book Your Ride</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="tel:+918123773271" class="btn btn-glass btn-lg">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+91 8123773271</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-features reveal-up" style="--delay: 0.4s">
+                        <div class="hero-feature-item">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Verified Drivers</span>
+                        </div>
+                        <div class="hero-feature-item">
+                            <i class="fa-solid fa-plane-arrival"></i>
+                            <span>Airport Pickup 24/7</span>
+                        </div>
+                        <div class="hero-feature-item">
+                            <i class="fa-solid fa-car-side"></i>
+                            <span>Clean AC Fleet</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Booking Card in Hero -->
+                <div class="hero-quick-card reveal-up" style="--delay: 0.25s">
+                    <div class="quick-card-head">
+                        <div>
+                            <span class="eyebrow">INSTANT ESTIMATE</span>
+                            <h2>Quick Ride Request</h2>
+                        </div>
+                        <span class="badge-pill">No Hidden Fees</span>
+                    </div>
+
+                    <form id="quickBookForm" class="quick-form">
+                        <div class="input-group">
+                            <label for="quickPickup">Pickup Location</label>
+                            <div class="input-icon-wrap">
+                                <i class="fa-solid fa-location-dot icon-pickup"></i>
+                                <input id="quickPickup" name="pickup" type="text" placeholder="e.g. Mangalore Airport (IXE) or Hampankatta" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="quickDrop">Drop Location</label>
+                            <div class="input-icon-wrap">
+                                <i class="fa-solid fa-flag-checkered icon-drop"></i>
+                                <input id="quickDrop" name="drop" type="text" placeholder="e.g. Udupi, Manipal, or City Centre" required>
+                            </div>
+                        </div>
+
+                        <div class="quick-row">
+                            <div class="input-group">
+                                <label for="quickTripType">Trip Type</label>
+                                <select id="quickTripType" name="trip_type">
+                                    <option value="Airport Pickup and Drop">Airport Transfer</option>
+                                    <option value="Local City Taxi">Local City</option>
+                                    <option value="Outstation">Outstation</option>
+                                    <option value="One-Way">One-Way</option>
+                                    <option value="Round-Trip">Round-Trip</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="quickDate">Travel Date</label>
+                                <input id="quickDate" name="travel_date" type="date" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-accent btn-full">
+                            <span>Continue to Vehicle Selection</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <div class="quick-card-foot">
+                        <span><i class="fa-brands fa-whatsapp"></i> Instant WhatsApp confirmation available</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANIMATED STATS STRIP -->
+        <section class="stats-strip">
+            <div class="container stats-grid">
+                <div class="stat-item reveal-up">
+                    <div class="stat-number"><span class="counter" data-target="10000">0</span>+</div>
+                    <div class="stat-label">Completed Journeys</div>
+                </div>
+                <div class="stat-item reveal-up" style="--delay: 0.1s">
+                    <div class="stat-number"><span class="counter" data-target="99">0</span>.9%</div>
+                    <div class="stat-label">On-Time Airport Pickups</div>
+                </div>
+                <div class="stat-item reveal-up" style="--delay: 0.2s">
+                    <div class="stat-number"><span class="counter" data-target="9">0</span>+</div>
+                    <div class="stat-label">Well-Maintained Models</div>
+                </div>
+                <div class="stat-item reveal-up" style="--delay: 0.3s">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Dedicated Dispatch Support</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLEET / VEHICLES SECTION -->
+        <section class="section vehicles-section" id="vehicles">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <div>
+                        <span class="eyebrow">OUR FLEET</span>
+                        <h2>A Ride for <em>Every Road.</em></h2>
+                    </div>
+                    <p class="section-desc">
+                        From nimble city hatchbacks to spacious Innovas, Tempo Travellers, and 45-seater luxury buses—pick the exact comfort your group needs.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="fleet-filters reveal-up" role="tablist" aria-label="Filter vehicles by category">
+                    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Fleet (9)</button>
+                    <button class="filter-btn" data-filter="city" role="tab" aria-selected="false">City &amp; Sedans</button>
+                    <button class="filter-btn" data-filter="family" role="tab" aria-selected="false">SUV &amp; Family</button>
+                    <button class="filter-btn" data-filter="group" role="tab" aria-selected="false">Group &amp; Luxury Buses</button>
+                </div>
+
+                <div class="vehicle-grid" id="vehicleGrid">
+                    <!-- 1. Swift -->
+                    <article class="vehicle-card reveal-up" data-category="city">
+                        <div class="vehicle-media">
+                            <img src="assets/swift-dzire.avif" alt="Maruti Suzuki Swift" loading="lazy">
+                            <span class="vehicle-tag">CITY SMART</span>
+                        </div>
+                        <div class="vehicle-body">
+                            <div class="vehicle-title-row">
+                                <h3>Maruti Suzuki Swift</h3>
+                                <span class="ac-badge"><i class="fa-solid fa-snowflake"></i> AC</span>
+                            </div>
+                            <p>Compact, agile comfort ideal for everyday Mangaluru city commutes and solo airport runs.</p>
+                            <div class="vehicle-specs">
+                                <span><i class="fa-solid fa-users"></i> 4 Seats</span>
+                                <span><i class="fa-solid fa-suitcase"></i> 2 Bags</span>
+                                <span class="price-note">Best Value</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-dark btn-full book-vehicle" data-vehicle="Hatchback">
+                                <span>Book Swift</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 2. Toyota Etios -->
+                    <article class="vehicle-card reveal-up" data-category="city">
+                        <div class="vehicle-media">
+                            <img src="assets/Silver Toyota Etios on a Landscaped Street.png" alt="Toyota Etios" loading="lazy">
+                            <span class="vehicle-tag">EVERYDAY COMFORT</span>
+                        </div>
+                        <div class="vehicle-body">
+                            <div class="vehicle-title-row">
+                                <h3>Toyota Etios</h3>
+                                <span class="ac-badge"><i class="fa-solid fa-snowflake"></i> AC</span>
+                            </div>
+                            <p>Spacious boot and smooth highway suspension—a reliable favorite for business and airport rides.</p>
+                            <div class="vehicle-specs">
+                                <span><i class="fa-solid fa-users"></i> 4 Seats</span>
+                                <span><i class="fa-solid fa-suitcase"></i> 3 Bags</span>
+                                <span class="price-note">Sedan</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-dark btn-full book-vehicle" data-vehicle="Sedan">
+                                <span>Book Etios</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 3. Toyota Rumion -->
+                    <article class="vehicle-card reveal-up" data-category="family">
+                        <div class="vehicle-media">
+                            <img src="assets/rumion.jpeg" alt="Toyota Rumion" loading="lazy">
+                            <span class="vehicle-tag">MORE ROOM</span>
+                        </div>
+                        <div class="vehicle-body">
+                            <div class="vehicle-title-row">
+                                <h3>Toyota Rumion</h3>
+                                <span class="ac-badge"><i class="fa-solid fa-snowflake"></i> AC</span>
+                            </div>
+                            <p>Modern 7-seater MPV offering refined comfort for family temple visits and coastal trips.</p>
+                            <div class="vehicle-specs">
+                                <span><i class="fa-solid fa-users"></i> 6–7 Seats</span>
+                                <span><i class="fa-solid fa-suitcase"></i> 4 Bags</span>
+                                <span class="price-note">MPV</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-dark btn-full book-vehicle" data-vehicle="SUV">
+                                <span>Book Rumion</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 4. Toyota Innova -->
+                    <article class="vehicle-card reveal-up" data-category="family">
+                        <div class="vehicle-media">
+                            <img src="assets/innova.avif" alt="Toyota Innova" loading="lazy">
+                            <span class="vehicle-tag">HIGHWAY CLASSIC</span>
+                        </div>
+                        <div class="vehicle-body">
+                            <div class="vehicle-title-row">
+                                <h3>Toyota Innova</h3>
+                                <span class="ac-badge"><i class="fa-solid fa-snowflake"></i> AC</span>
+                            </div>
+                            <p>Dependable long-distance comfort with generous legroom for outstation family journeys.</p>
+                            <div class="vehicle-specs">
+                                <span><i class="fa-solid fa-users"></i> 6–7 Seats</span>
+                                <span><i class="fa-solid fa-suitcase"></i> 4–5 Bags</span>
+                                <span class="price-note">Outstation Pro</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-dark btn-full book-vehicle" data-vehicle="Innova">
+                                <span>Book Innova</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 5. Toyota Innova Crysta -->
+                    <article class="vehicle-card reveal-up" data-category="family">
+                        <div class="vehicle-media">
+                            <img src="assets/crysta.jpeg" alt="Toyota Innova Crysta" loading="lazy">
+                            <span class="vehicle-tag featured-tag">FAMILY FAVOURITE</span>
+                        </div>
+                        <div class="vehicle-body">
+                            <div class="vehicle-title-row">
+                                <h3>Toyota Innova Crysta</h3>
+                                <span class="ac-badge"><i class="fa-solid fa-snowflake"></i> Dual AC</span>
+                            </div>
+                            <p>Executive captain seats and premium cabin quietness for VIP, corporate, and family travel.</p>
+                            <div class="vehicle-specs">
+                                <span><i class="fa-solid fa-users"></i> 6–7 Seats</span>
+                                <span><i class="fa-solid fa-suitcase"></i> 5 Bags</span>
+                                <span class="price-note">Premium SUV</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-dark btn-full book-vehicle" data-vehicle="Innova / Innova Crysta">
+                                <span>Book Innova Crysta</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 6. Maruti Suzuki Ertiga -->
+                    <article class="vehicle-card reveal-up" data-category="family">
+                        <div class="vehicle-media">
+                            <img src="assets/White Ertiga Tour M on a Modern Roadside.png" alt="Maruti Suzuki Ertiga" loading="lazy">
+                            <span class="vehicle-tag">GROUP COMFORT</span>
+                        </div>
+                        <div class="vehicle-body">
+                            <div class="vehicle-title-row">
+                                <h3>Maruti Suzuki Ertiga</h3>
+                                <span class="ac-badge"><i class="fa-solid fa-snowflake"></i> AC</span>
+                            </div>
+                            <p>Practical, economical 7-seater choice for small groups, weddings, and weekend getaways.</p>
+                            <div class="vehicle-specs">
+                                <span><i class="fa-solid fa-users"></i> 6–7 Seats</span>
+                                <span><i class="fa-solid fa-suitcase"></i> 3–4 Bags</span>
+                                <span class="price-note">Value MPV</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-dark btn-full book-vehicle" data-vehicle="Ertiga">
+                                <span>Book Ertiga</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 7. Force Tempo Traveller -->
+                    <article class="vehicle-card reveal-up" data-category="group">
+                        <div class="vehicle-media">
+                            <img src="assets/Gokulanandana Force Traveller on Tropical Drive.png" alt="Force Tempo Traveller" loading="lazy">
+                            <span class="vehicle-tag">TRAVEL TOGETHER</span>
+                        </div>
+                        <div class="vehicle-body">
+                            <div class="vehicle-title-row">
+                                <h3>Force Tempo Traveller</h3>
+                                <span class="ac-badge"><i class="fa-solid fa-snowflake"></i> AC</span>
+                            </div>
+                            <p>Pushback seating and ample luggage bay for pilgrimages, tours, and corporate retreats.</p>
+                            <div class="vehicle-specs">
+                                <span><i class="fa-solid fa-users"></i> 9–17 Seats</span>
+                                <span><i class="fa-solid fa-suitcase"></i> Carrier</span>
+                                <span class="price-note">Group Van</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-dark btn-full book-vehicle" data-vehicle="Tempo Traveller">
+                                <span>Book Tempo Traveller</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 8. Force Urbania -->
+                    <article class="vehicle-card reveal-up" data-category="group">
+                        <div class="vehicle-media">
+                            <img src="assets/Mercedes Van in Tropical Driveway.png" alt="Force Urbania" loading="lazy">
+                            <span class="vehicle-tag featured-tag">PREMIUM GROUP</span>
+                        </div>
+                        <div class="vehicle-body">
+                            <div class="vehicle-title-row">
+                                <h3>Force Urbania</h3>
+                                <span class="ac-badge"><i class="fa-solid fa-snowflake"></i> Luxury AC</span>
+                            </div>
+                            <p>Next-gen luxury van with panoramic windows, individual vents, and whisper-quiet ride.</p>
+                            <div class="vehicle-specs">
+                                <span><i class="fa-solid fa-users"></i> 15–16 Seats</span>
+                                <span><i class="fa-solid fa-suitcase"></i> Large Bay</span>
+                                <span class="price-note">Executive Van</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-dark btn-full book-vehicle" data-vehicle="Force Urbania">
+                                <span>Book Urbania</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 9. Luxury Buses -->
+                    <article class="vehicle-card reveal-up" data-category="group">
+                        <div class="vehicle-media">
+                            <img src="assets/luxury-bus.jpeg" alt="Luxury Buses" loading="lazy">
+                            <span class="vehicle-tag">EVENTS &amp; COLLEGE TRIPS</span>
+                        </div>
+                        <div class="vehicle-body">
+                            <div class="vehicle-title-row">
+                                <h3>Luxury Buses</h3>
+                                <span class="ac-badge"><i class="fa-solid fa-snowflake"></i> AC / Non-AC</span>
+                            </div>
+                            <p>Full-size coaches built for college tours, wedding convoys, and large outstation delegations.</p>
+                            <div class="vehicle-specs">
+                                <span><i class="fa-solid fa-users"></i> 40–45 Seats</span>
+                                <span><i class="fa-solid fa-suitcase"></i> Underbelly</span>
+                                <span class="price-note">Coach</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-dark btn-full book-vehicle" data-vehicle="Luxury Buses">
+                                <span>Book Luxury Bus</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES & POPULAR ROUTES -->
+        <section class="section services-section" id="services">
+            <div class="container">
+                <div class="section-header light reveal-up">
+                    <div>
+                        <span class="eyebrow light">WHEREVER LIFE TAKES YOU</span>
+                        <h2>Travel Made <em>Straightforward.</em></h2>
+                    </div>
+                    <p class="section-desc light">
+                        Flexible rides tailored for daily commutes, airport schedules, temple circuits, and corporate itineraries.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card reveal-up">
+                        <div class="service-icon"><i class="fa-solid fa-city"></i></div>
+                        <h3>Local City Taxi</h3>
+                        <p>Convenient point-to-point and hourly packages across Mangaluru.</p>
+                    </article>
+
+                    <article class="service-card reveal-up" style="--delay: 0.05s">
+                        <div class="service-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                        <h3>Airport Transfers</h3>
+                        <p>Flight-tracked pickups and drops at Mangalore International Airport (IXE).</p>
+                    </article>
+
+                    <article class="service-card reveal-up" style="--delay: 0.1s">
+                        <div class="service-icon"><i class="fa-solid fa-route"></i></div>
+                        <h3>Outstation Travel</h3>
+                        <p>Explore Coorg, Chikmagalur, Bengaluru, Mysuru, and Goa with ease.</p>
+                    </article>
+
+                    <article class="service-card reveal-up" style="--delay: 0.15s">
+                        <div class="service-icon"><i class="fa-solid fa-arrow-right-long"></i></div>
+                        <h3>One-Way Taxi</h3>
+                        <p>Pay only for your single-direction drop with transparent routing.</p>
+                    </article>
+
+                    <article class="service-card reveal-up" style="--delay: 0.2s">
+                        <div class="service-icon"><i class="fa-solid fa-repeat"></i></div>
+                        <h3>Round-Trip Taxi</h3>
+                        <p>Dedicated vehicle and driver for multi-day onward and return plans.</p>
+                    </article>
+
+                    <article class="service-card reveal-up" style="--delay: 0.25s">
+                        <div class="service-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3>Corporate Travel</h3>
+                        <p>Punctual executive transport for teams, conferences, and client visits.</p>
+                    </article>
+
+                    <article class="service-card reveal-up" style="--delay: 0.3s">
+                        <div class="service-icon"><i class="fa-solid fa-people-roof"></i></div>
+                        <h3>Family &amp; Pilgrimage</h3>
+                        <p>Unhurried temple tours to Udupi, Dharmasthala, Kukke Subramanya &amp; Kollur.</p>
+                    </article>
+                </div>
+
+                <!-- Popular Routes Quick-Select -->
+                <div class="popular-routes reveal-up">
+                    <div class="routes-label">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>Popular Routes (Click to pre-fill booking):</span>
+                    </div>
+                    <div class="route-chips">
+                        <button type="button" class="route-chip" data-pickup="Mangalore Airport (IXE)" data-drop="Mangaluru City" data-type="Airport Pickup and Drop">Airport (IXE) → City</button>
+                        <button type="button" class="route-chip" data-pickup="Mangaluru" data-drop="Udupi / Manipal" data-type="One-Way">Mangaluru → Udupi / Manipal</button>
+                        <button type="button" class="route-chip" data-pickup="Mangaluru" data-drop="Dharmasthala & Kukke Subramanya" data-type="Round-Trip">Dharmasthala &amp; Subramanya</button>
+                        <button type="button" class="route-chip" data-pickup="Mangaluru" data-drop="Coorg (Madikeri)" data-type="Outstation">Mangaluru → Coorg</button>
+                        <button type="button" class="route-chip" data-pickup="Mangaluru" data-drop="Chikmagalur" data-type="Outstation">Mangaluru → Chikmagalur</button>
+                        <button type="button" class="route-chip" data-pickup="Mangaluru" data-drop="Bengaluru" data-type="Outstation">Mangaluru → Bengaluru</button>
+                        <button type="button" class="route-chip" data-pickup="Mangaluru" data-drop="Goa" data-type="Outstation">Mangaluru → Goa</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING SECTION -->
+        <section class="section booking-section" id="booking">
+            <div class="container booking-layout">
+                <!-- Left: Live Trip Summary & Direct Contact -->
+                <aside class="booking-sidebar reveal-up">
+                    <span class="eyebrow">LET'S GET YOU MOVING</span>
+                    <h2>Tell Us About <em>Your Trip.</em></h2>
+                    <p>
+                        Share your journey details and our dispatch team will confirm vehicle availability and transparent pricing right away.
+                    </p>
+
+                    <!-- Live Preview Ticket -->
+                    <div class="live-ticket" id="liveTicket">
+                        <div class="ticket-head">
+                            <span><i class="fa-solid fa-ticket"></i> Live Trip Summary</span>
+                            <span class="ticket-status">Draft</span>
+                        </div>
+                        <div class="ticket-route">
+                            <div class="ticket-point">
+                                <small>PICKUP</small>
+                                <strong id="previewPickup">Not specified yet</strong>
+                            </div>
+                            <div class="ticket-divider">
+                                <i class="fa-solid fa-car-side"></i>
+                            </div>
+                            <div class="ticket-point">
+                                <small>DROP</small>
+                                <strong id="previewDrop">Not specified yet</strong>
+                            </div>
+                        </div>
+                        <div class="ticket-meta">
+                            <div>
+                                <small>VEHICLE</small>
+                                <span id="previewVehicle">Choose a vehicle</span>
+                            </div>
+                            <div>
+                                <small>DATE &amp; TIME</small>
+                                <span id="previewDateTime">Select date &amp; time</span>
+                            </div>
+                            <div>
+                                <small>TRIP TYPE</small>
+                                <span id="previewTripType">—</span>
+                            </div>
+                            <div>
+                                <small>PASSENGERS</small>
+                                <span id="previewPassengers">1</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="direct-help-box">
+                        <b>Prefer to book over phone or WhatsApp?</b>
+                        <div class="direct-help-links">
+                            <a href="tel:+918123773271" class="help-link">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>+91 8123773271</span>
+                            </a>
+                            <a href="https://wa.me/918123773271" target="_blank" rel="noopener" class="help-link whatsapp">
+                                <i class="fa-brands fa-whatsapp"></i>
+                                <span>Chat on WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Right: Booking Form -->
+                <form class="booking-form reveal-up" id="bookingForm" novalidate>
+                    <div class="form-head">
+                        <div>
+                            <span class="eyebrow">BOOKING REQUEST</span>
+                            <h3>Your Journey Details</h3>
+                        </div>
+                        <span class="required-note">* Required fields</span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="customerName">Full Name *</label>
+                            <input id="customerName" name="customer_name" type="text" required maxlength="100" placeholder="Your full name">
+                        </div>
+
+                        <div class="field">
+                            <label for="customerPhone">Mobile Number *</label>
+                            <input id="customerPhone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number">
+                        </div>
+
+                        <div class="field">
+                            <label for="customerEmail">Email Address</label>
+                            <input id="customerEmail" name="email" type="email" placeholder="you@example.com">
+                        </div>
+
+                        <div class="field">
+                            <label for="tripType">Trip Type *</label>
+                            <select id="tripType" name="trip_type" required>
+                                <option value="">Select trip type</option>
+                                <option value="Local City Taxi">Local City Taxi</option>
+                                <option value="Airport Pickup and Drop">Airport Pickup and Drop</option>
+                                <option value="Outstation">Outstation</option>
+                                <option value="One-Way">One-Way</option>
+                                <option value="Round-Trip">Round-Trip</option>
+                                <option value="Corporate Travel">Corporate Travel</option>
+                                <option value="Family Trip">Family Trip</option>
+                            </select>
+                        </div>
+
+                        <div class="field wide">
+                            <label for="pickupLocation">Pickup Location *</label>
+                            <input id="pickupLocation" name="pickup" type="text" required placeholder="Where should we pick you up?">
+                        </div>
+
+                        <div class="field wide">
+                            <label for="dropLocation">Drop Location *</label>
+                            <input id="dropLocation" name="drop" type="text" required placeholder="Where are you heading?">
+                        </div>
+
+                        <div class="field">
+                            <label for="travelDate">Travel Date *</label>
+                            <input id="travelDate" name="travel_date" type="date" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="pickupTime">Pickup Time *</label>
+                            <input id="pickupTime" name="pickup_time" type="time" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="vehicleSelect">Vehicle Category *</label>
+                            <select id="vehicleSelect" name="vehicle" required>
+                                <option value="">Choose a vehicle</option>
+                                <option value="Hatchback">Maruti Suzuki Swift (4 Seats)</option>
+                                <option value="Sedan">Toyota Etios (4 Seats)</option>
+                                <option value="SUV">Toyota Rumion (6–7 Seats)</option>
+                                <option value="Innova">Toyota Innova (6–7 Seats)</option>
+                                <option value="Innova / Innova Crysta">Toyota Innova Crysta (6–7 Seats)</option>
+                                <option value="Ertiga">Maruti Suzuki Ertiga (6–7 Seats)</option>
+                                <option value="Tempo Traveller">Force Tempo Traveller (9–17 Seats)</option>
+                                <option value="Force Urbania">Force Urbania (15–16 Seats)</option>
+                                <option value="Luxury Buses">Luxury Buses (40–45 Seats)</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="passengersCount">Passengers *</label>
+                            <input id="passengersCount" name="passengers" type="number" min="1" max="65" value="1" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="luggageDetails">Luggage Details</label>
+                            <input id="luggageDetails" name="luggage" type="text" placeholder="e.g. 2 suitcases">
+                        </div>
+
+                        <div class="field">
+                            <label for="rentalDuration">Rental Duration</label>
+                            <input id="rentalDuration" name="rental_duration" type="text" placeholder="e.g. 8 hours / 3 days">
+                        </div>
+
+                        <div class="field wide">
+                            <label for="additionalReq">Additional Requirements</label>
+                            <input id="additionalReq" name="additional_requirements" type="text" placeholder="Child seat, extra stop, roof carrier, etc.">
+                        </div>
+
+                        <div class="field wide">
+                            <label for="specialInstructions">Special Instructions</label>
+                            <textarea id="specialInstructions" name="special_instructions" rows="3" placeholder="Flight number, landmark, or anything else we should know"></textarea>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-dark btn-lg submit-btn" type="submit" id="bookingSubmitBtn">
+                        <span class="submit-label">Confirm Booking Request</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span class="spinner" aria-hidden="true"></span>
+                    </button>
+
+                    <p class="form-footnote">
+                        Submitting a request lets our team verify availability and share the exact fare before your trip begins.
+                    </p>
+
+                    <div class="form-message" id="bookingMessage" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="section about-section" id="about">
+            <div class="container about-grid">
+                <div class="about-media reveal-up">
+                    <img src="assets/MTC Mangaluru Taxi Travel Banner.png" alt="Mangalore Taxi Corporation Travel Experience" loading="lazy">
+                    <div class="floating-stamp">
+                        <strong>SMART</strong>
+                        <span>TRAVEL<br>EXPERIENCE</span>
+                    </div>
+                </div>
+
+                <div class="about-copy reveal-up" style="--delay: 0.15s">
+                    <span class="eyebrow">WHO WE ARE</span>
+                    <h2>Every Journey Begins With <em>Trust.</em></h2>
+                    <p>
+                        At Mangalore Taxi Corporation, our mission is to make every journey simple, punctual, and stress-free. Whether you are catching an early morning flight, travelling with family, or organizing a corporate delegation, we match you with the right vehicle and an experienced local driver.
+                    </p>
+                    <p>
+                        We listen to what your trip needs, keep communication clear from pickup to drop-off, and maintain every vehicle to high standards of cleanliness and safety.
+                    </p>
+
+                    <div class="about-pillars">
+                        <div class="pillar"><i class="fa-solid fa-check-circle"></i><span>Safe &amp; Reliable Travel</span></div>
+                        <div class="pillar"><i class="fa-solid fa-check-circle"></i><span>Vehicles for Every Group Size</span></div>
+                        <div class="pillar"><i class="fa-solid fa-check-circle"></i><span>On-Time Pickup &amp; Courteous Drivers</span></div>
+                        <div class="pillar"><i class="fa-solid fa-check-circle"></i><span>Transparent Pricing &amp; 24/7 Support</span></div>
+                    </div>
+
+                    <a href="#booking" class="btn btn-accent">
+                        <span>Plan Your Next Trip</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEWS SECTION -->
+        <section class="section reviews-section" id="reviews">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <div>
+                        <span class="eyebrow">KIND WORDS</span>
+                        <h2>Good Trips Leave <em>Good Stories.</em></h2>
+                    </div>
+                    <p class="section-desc">
+                        Trusted by airport travellers, families, and corporate teams across Mangaluru and Karnataka.
+                    </p>
+                </div>
+
+                <div class="reviews-grid">
+                    <article class="review-card reveal-up">
+                        <div class="stars" aria-label="5 out of 5 stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-quote">“Easy booking and a very comfortable journey from Mangalore Airport to Manipal. The driver arrived early and the Innova Crysta was spotless.”</p>
+                        <div class="reviewer">
+                            <div class="avatar">AT</div>
+                            <div>
+                                <b>A Happy Traveller</b>
+                                <small>Airport Transfer • IXE</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card reveal-up" style="--delay: 0.1s">
+                        <div class="stars" aria-label="5 out of 5 stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-quote">“Helpful driver and a smooth two-day family trip to Dharmasthala and Kukke Subramanya. Very patient and knowledgeable about local routes.”</p>
+                        <div class="reviewer">
+                            <div class="avatar">FC</div>
+                            <div>
+                                <b>Family Customer</b>
+                                <small>Outstation Pilgrimage</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card reveal-up" style="--delay: 0.2s">
+                        <div class="stars" aria-label="5 out of 5 stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-quote">“On-time pickup at 4:30 AM and friendly service. We regularly book their Tempo Traveller and sedans for visiting office guests.”</p>
+                        <div class="reviewer">
+                            <div class="avatar">AP</div>
+                            <div>
+                                <b>Airport Passenger</b>
+                                <small>Corporate &amp; City Ride</small>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="section contact-section" id="contact">
+            <div class="container contact-grid">
+                <div class="contact-info reveal-up">
+                    <span class="eyebrow light">WE'RE HERE TO HELP</span>
+                    <h2>Let's Plan the <em>Next Mile.</em></h2>
+                    <p>
+                        Have questions about outstation packages, multi-day rentals, or group buses? Reach out directly to our Mangaluru office.
+                    </p>
+
+                    <div class="contact-cards">
+                        <a href="tel:+918123773271" class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <small>Call 24/7 Dispatch</small>
+                                <strong>+91 8123773271</strong>
+                            </div>
+                        </a>
+
+                        <a href="mailto:mangloretaxicorporation23@gmail.com" class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <small>Email Us</small>
+                                <strong>mangloretaxicorporation23@gmail.com</strong>
+                            </div>
+                        </a>
+
+                        <a href="https://maps.app.goo.gl/t5whJyTPhy6L6tih9?g_st=aw" target="_blank" rel="noopener" class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <small>Office Location</small>
+                                <strong>Airport Road, Marakada, Mangaluru, Karnataka</strong>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="contact-actions">
+                        <a href="https://wa.me/918123773271" target="_blank" rel="noopener" class="btn btn-accent">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>WhatsApp Us</span>
+                        </a>
+                        <a href="https://maps.app.goo.gl/t5whJyTPhy6L6tih9?g_st=aw" target="_blank" rel="noopener" class="btn btn-glass">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span>View on Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="contact-form reveal-up" style="--delay: 0.15s">
+                    <h3>Send an Enquiry</h3>
+                    <div class="field">
+                        <label for="contactName">Your Name *</label>
+                        <input id="contactName" name="name" type="text" required placeholder="Your name">
+                    </div>
+                    <div class="field">
+                        <label for="contactChannel">Phone or Email *</label>
+                        <input id="contactChannel" name="contact" type="text" required placeholder="How can we reach you?">
+                    </div>
+                    <div class="field">
+                        <label for="contactMessageInput">Message *</label>
+                        <textarea id="contactMessageInput" name="message" rows="4" required placeholder="Tell us your travel dates, group size, or question"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-accent btn-full">
+                        <span>Send Enquiry</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                    <p id="contactMessage" class="form-message" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand footer-brand" href="#home">
+                <img class="brand-logo" src="assets/upsampled_img_12257393793154081513.png" alt="Mangalore Taxi Corporation">
+                <span class="brand-text">
+                    <strong>MANGALORE TAXI</strong>
+                    <span class="brand-sub">CORPORATION</span>
+                    <small>YOUR RIDE. YOUR WAY.</small>
+                </span>
+            </a>
+
+            <p class="copyright">
+                © <span id="year"></span> Mangalore Taxi Corporation. All rights reserved.
+            </p>
+
+            <a href="#home" class="back-to-top" aria-label="Back to top">
+                <span>Back to top</span>
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- BOOKING CONFIRMATION MODAL -->
+    <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="closeModal" aria-label="Close confirmation modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <span class="eyebrow">REQUEST RECEIVED</span>
+            <h3 id="modalTitle">Booking Request Ready!</h3>
+            <p class="modal-sub">
+                Reference ID: <strong id="modalRefId">MTC-2026-0001</strong>
+            </p>
+            <div class="modal-summary" id="modalSummary"></div>
+            <div class="modal-actions">
+                <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Send Instant Details on WhatsApp</span>
+                </a>
+                <button type="button" id="modalDoneBtn" class="btn btn-outline-dark btn-full">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- FLOATING CONTACT DOCK -->
+    <div class="floating-contact">
+        <a href="tel:+918123773271" class="float-btn call-float" aria-label="Call +91 8123773271">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://wa.me/918123773271" class="float-btn whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WhatsApp us</span>
+        </a>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
