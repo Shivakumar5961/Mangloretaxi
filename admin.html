@@ -36,7 +36,7 @@
 
         <div class="admin-login-card">
 
-            <!-- Company Logo -->
+            <!-- COMPANY LOGO -->
             <img
                 src="assets/upsampled_img_12257393793154081513.png"
                 alt="Mangalore Taxi Corporation"
@@ -51,37 +51,37 @@
                 Sign in to manage your bookings and enquiries.
             </p>
 
-            <!-- LOGIN FORM -->
-            <form id="passwordLoginForm" class="login-form">
+            <!-- EMAIL + PASSWORD LOGIN FORM -->
+            <form id="adminLoginForm" class="login-form">
 
-                <!-- LOGIN NAME -->
+                <!-- ADMIN EMAIL -->
                 <div class="field">
 
-                    <label for="loginEmailInput">
-                        Login Name
+                    <label for="adminEmailInput">
+                        Admin Email
                     </label>
 
                     <input
-                        type="text"
-                        id="loginEmailInput"
-                        name="username"
-                        placeholder="Enter your login name"
-                        autocomplete="username"
-                        required
-                    >
+  type="email"
+  id="adminEmailInput"
+  name="email"
+  placeholder="Enter admin email"
+  autocomplete="username"
+  required
+>
 
                 </div>
 
                 <!-- PASSWORD -->
                 <div class="field">
 
-                    <label for="loginPasswordInput">
+                    <label for="adminPasswordInput">
                         Password
                     </label>
 
                     <input
                         type="password"
-                        id="loginPasswordInput"
+                        id="adminPasswordInput"
                         name="password"
                         placeholder="Enter your password"
                         autocomplete="current-password"
@@ -90,10 +90,10 @@
 
                 </div>
 
-                <!-- SIGN IN -->
+                <!-- SIGN IN BUTTON -->
                 <button
                     type="submit"
-                    id="passwordLoginBtn"
+                    id="adminLoginBtn"
                     class="btn btn-accent btn-full"
                 >
 
@@ -117,8 +117,11 @@
             <div class="login-hint">
 
                 <a href="index.html">
+
                     <i class="fa-solid fa-arrow-left"></i>
+
                     Back to Website
+
                 </a>
 
             </div>
@@ -160,12 +163,13 @@
 
                 </a>
 
-
                 <!-- HEADER ACTIONS -->
                 <div class="admin-header-actions">
 
-                    <a href="index.html"
-                       class="btn btn-glass btn-sm">
+                    <a
+                        href="index.html"
+                        class="btn btn-glass btn-sm"
+                    >
 
                         <i class="fa-solid fa-globe"></i>
 
@@ -198,10 +202,11 @@
 
         <main class="container admin-main">
 
-
             <!-- STATISTICS -->
-            <section class="kpi-grid"
-                     aria-label="Booking statistics">
+            <section
+                class="kpi-grid"
+                aria-label="Booking statistics"
+            >
 
                 <!-- TOTAL BOOKINGS -->
                 <article class="kpi-card">
@@ -325,10 +330,8 @@
 
             <section class="panel" id="bookingsPanel">
 
-
                 <!-- TOOLBAR -->
                 <div class="toolbar">
-
 
                     <!-- SEARCH -->
                     <div class="search-box">
@@ -345,8 +348,10 @@
 
 
                     <!-- STATUS FILTER -->
-                    <select id="statusFilter"
-                            aria-label="Filter by status">
+                    <select
+                        id="statusFilter"
+                        aria-label="Filter by status"
+                    >
 
                         <option value="all">All Statuses</option>
 
@@ -362,8 +367,10 @@
 
 
                     <!-- VEHICLE FILTER -->
-                    <select id="vehicleFilter"
-                            aria-label="Filter by vehicle">
+                    <select
+                        id="vehicleFilter"
+                        aria-label="Filter by vehicle"
+                    >
 
                         <option value="all">All Vehicles</option>
 
@@ -447,9 +454,11 @@
 
 
                 <!-- EMPTY BOOKINGS -->
-                <div class="empty-state"
-                     id="bookingsEmpty"
-                     hidden>
+                <div
+                    class="empty-state"
+                    id="bookingsEmpty"
+                    hidden
+                >
 
                     <i class="fa-solid fa-inbox"></i>
 
@@ -479,10 +488,11 @@
                  ENQUIRIES PANEL
             ====================================== -->
 
-            <section class="panel"
-                     id="enquiriesPanel"
-                     hidden>
-
+            <section
+                class="panel"
+                id="enquiriesPanel"
+                hidden
+            >
 
                 <div class="table-wrap">
 
@@ -516,9 +526,11 @@
 
 
                 <!-- EMPTY ENQUIRIES -->
-                <div class="empty-state"
-                     id="enquiriesEmpty"
-                     hidden>
+                <div
+                    class="empty-state"
+                    id="enquiriesEmpty"
+                    hidden
+                >
 
                     <i class="fa-solid fa-envelope"></i>
 
